@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'self' https://cdn.jsdelivr.net blob: 'unsafe-eval' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob: data: https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://api.coinbase.com https://*.workers.dev"><title>LocalDesk</title>
+<style>
+:root{color-scheme:dark;--bg:#181622;--side:#211e2e;--line:#38334a;--text:#e9e6f2;--mute:#9c95b3;--accent:#f0b35a}
+*{box-sizing:border-box}body{margin:0;height:100vh;display:grid;grid-template-columns:270px 1fr;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,sans-serif}
+aside{background:var(--side);padding:16px;overflow:auto;display:flex;flex-direction:column;gap:8px}h1{font:600 22px Georgia,serif;margin:0}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 10px;width:100%}
+button{cursor:pointer;width:auto}button:hover,:focus-visible{border-color:var(--accent);outline:none}
+main{display:flex;flex-direction:column;min-width:0;min-height:0}#tick{padding:8px 20px;border-bottom:1px solid var(--line);color:var(--accent);font-variant-numeric:tabular-nums}
+#log{flex:1;overflow:auto;padding:20px}.m{max-width:760px;margin:0 auto 18px;overflow-wrap:anywhere;white-space:pre-wrap}.user{border-left:3px solid var(--accent);padding-left:12px}
+pre{background:#0f0e16;padding:12px;border-radius:6px;overflow:auto}
+form{display:flex;gap:8px;padding:14px 20px}#lock{position:fixed;inset:0;background:var(--bg);display:grid;place-content:center;gap:10px;width:100%;padding:24px;z-index:2}
+#lock[hidden]{display:none}small{color:var(--mute)}label{display:block}label input{width:auto}
+@media(max-width:700px){body{grid-template-columns:1fr;grid-template-rows:40vh 60vh}}
+</style>
+<div id="lock"><h1>LocalDesk</h1><input id="pass" type="password" placeholder="Vault passphrase (new or existing)"><button id="open">Unlock</button><small id="err">A forgotten passphrase cannot be recovered.</small></div>
+<aside><h1>LocalDesk</h1>
+<small>Model: pick a .gguf file (all parts if split)</small><input id="gguf" type="file" accept=".gguf" multiple>
+<small>Or download once from Hugging Face</small><input id="repo" placeholder="owner/repo-GGUF"><input id="file" placeholder="model-Q4_K_M.gguf"><button id="hf">Download and load</button><small id="status">No model loaded</small>
+<small>System prompt</small><select id="preset"></select><textarea id="sys" rows="5"></textarea><button id="save">Save as new preset</button>
+<small>Files (ticked ones go to the model)</small><input id="add" type="file" multiple><div id="files"></div>
+<small>Robinhood bridge</small><input id="bridge" placeholder="https://name.you.workers.dev"><input id="pc" type="password" placeholder="Bridge passcode"><button id="clear">Clear chat</button><button id="export">Export chat as Markdown</button></aside>
+<main><div id="tick">Live feed off. Try /watch BTC-USD</div><div id="log"></div>
+<form id="f"><textarea id="q" rows="2" placeholder="Message, or /help for tools"></textarea><button id="send">Send</button></form></main>
+<script type="module" src="app.js"></script></html>
